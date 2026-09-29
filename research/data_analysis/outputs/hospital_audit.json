@@ -1,0 +1,501 @@
+{
+  "raw": {
+    "sheet_rows": 808,
+    "header_rows": 5,
+    "rows_with_mrd": 259,
+    "empty_rows": 481,
+    "rows_without_mrd_but_with_data": 63,
+    "orphan_rows_<=6_values (continuation lines)": 55,
+    "orphan_rows_>=8_values (substantial record, no MRD)": 8,
+    "orphan_rows_with_grade_values": 10,
+    "orphan_rows_with_surgery_date": 7,
+    "unique_mrd": 255
+  },
+  "xlsx_date_typed_cells_by_raw_col": {
+    "20": 1,
+    "25": 196,
+    "26": 190,
+    "27": 220,
+    "29": 214,
+    "43": 6,
+    "45": 6,
+    "52": 103,
+    "55": 80,
+    "56": 169,
+    "57": 160,
+    "58": 62,
+    "60": 60,
+    "72": 70,
+    "73": 158,
+    "74": 160,
+    "75": 135,
+    "77": 136
+  },
+  "xlsx_vs_csv_date_examples": {
+    "20": [
+      "8-10 -> 2025-08-10"
+    ],
+    "25": [
+      "6/12 -> 2024-06-12",
+      "6/12 -> 2025-06-12",
+      "6/15 -> 2024-06-15",
+      "6/15 -> 2025-06-15",
+      "6/18 -> 2024-06-18",
+      "6/18 -> 2025-06-18"
+    ],
+    "26": [
+      "6/12 -> 2024-06-12",
+      "6/12 -> 2025-06-12",
+      "6/15 -> 2024-06-15",
+      "6/15 -> 2025-06-15",
+      "6/18 -> 2024-06-18",
+      "6/18 -> 2025-06-18"
+    ],
+    "27": [
+      "6/12 -> 2024-06-12",
+      "6/12 -> 2025-06-12",
+      "6/15 -> 2024-06-15",
+      "6/15 -> 2025-06-15",
+      "6/18 -> 2024-06-18",
+      "6/18 -> 2025-06-18"
+    ],
+    "29": [
+      "6/12 -> 2024-06-12",
+      "6/12 -> 2025-06-12",
+      "6/13 -> 2025-06-13",
+      "6/15 -> 2025-06-15",
+      "6/18 -> 2024-06-18",
+      "6/18 -> 2025-06-18"
+    ],
+    "43": [
+      "1-2 -> 2025-01-02",
+      "2-3 -> 2025-02-03"
+    ],
+    "45": [
+      "1-2 -> 2025-01-02",
+      "2-3 -> 2025-02-03"
+    ],
+    "52": [
+      "01-01-2025 -> 2025-01-01",
+      "01-03-2022 -> 2022-01-03",
+      "01-06-2022 -> 2022-01-06",
+      "01-07-2022 -> 2022-01-07",
+      "01-08-2024 -> 2024-01-08",
+      "02-02-2023 -> 2023-02-02"
+    ],
+    "55": [
+      "01-03-2022 -> 2022-01-03",
+      "01-07-2023 -> 2023-01-07",
+      "02-01-2025 -> 2025-02-01",
+      "02-05-2023 -> 2023-02-05",
+      "02-06-2022 -> 2022-02-06",
+      "02-09-2024 -> 2024-02-09"
+    ],
+    "56": [
+      "6/12 -> 2024-06-12",
+      "6/12 -> 2025-06-12",
+      "6/15 -> 2024-06-15",
+      "6/15 -> 2025-06-15",
+      "6/18 -> 2024-06-18",
+      "6/18 -> 2025-06-18"
+    ],
+    "57": [
+      "6/12 -> 2024-06-12",
+      "6/12 -> 2025-06-12",
+      "6/15 -> 2025-06-15",
+      "6/18 -> 2024-06-18",
+      "6/18 -> 2025-06-18",
+      "6/24 -> 2024-06-24"
+    ],
+    "58": [
+      "6/12 -> 2024-06-12",
+      "6/12 -> 2025-06-12",
+      "6/15 -> 2025-06-15",
+      "6/18 -> 2025-06-18",
+      "6/24 -> 2025-06-24",
+      "6/6 -> 2024-06-06"
+    ],
+    "60": [
+      "6/12 -> 2025-06-12",
+      "6/15 -> 2024-06-15",
+      "6/15 -> 2025-06-15",
+      "6/18 -> 2025-06-18",
+      "6/24 -> 2025-06-24",
+      "6/6 -> 2024-06-06"
+    ],
+    "72": [
+      "01-03-2022 -> 2022-01-03",
+      "01-07-2022 -> 2022-01-07",
+      "01-08-2023 -> 2023-01-08",
+      "02-03-2023 -> 2023-02-03",
+      "02-06-2022 -> 2022-02-06",
+      "02-07-2022 -> 2022-02-07"
+    ],
+    "73": [
+      "6/12 -> 2024-06-12",
+      "6/12 -> 2025-06-12",
+      "6/15 -> 2025-06-15",
+      "6/18 -> 2024-06-18",
+      "6/18 -> 2025-06-18",
+      "6/24 -> 2024-06-24"
+    ],
+    "74": [
+      "6/12 -> 2024-06-12",
+      "6/12 -> 2025-06-12",
+      "6/15 -> 2024-06-15",
+      "6/15 -> 2025-06-15",
+      "6/18 -> 2024-06-18",
+      "6/18 -> 2025-06-18"
+    ],
+    "75": [
+      "6/12 -> 2024-06-12",
+      "6/12 -> 2025-06-12",
+      "6/15 -> 2024-06-15",
+      "6/15 -> 2025-06-15",
+      "6/18 -> 2024-06-18",
+      "6/18 -> 2025-06-18"
+    ],
+    "77": [
+      "6/12 -> 2024-06-12",
+      "6/12 -> 2025-06-12",
+      "6/15 -> 2024-06-15",
+      "6/15 -> 2025-06-15",
+      "6/18 -> 2024-06-18",
+      "6/18 -> 2025-06-18"
+    ]
+  },
+  "raw_vs_clean": {
+    "raw_rows_mrd": 259,
+    "clean_rows": 259,
+    "clean_cols": 140,
+    "positional_cols": 95,
+    "added_cols": 45,
+    "added_col_names": [
+      "OD_Pterygium_Grade_Clean",
+      "OS_Pterygium_Grade_Clean",
+      "OD_Complaint_Duration_Clean_Float",
+      "OD_Complaint_Duration_Unit_Clean_Std",
+      "OD_Complaint_Duration_Months",
+      "OS_Complaint_Duration_Clean_Float",
+      "OS_Complaint_Duration_Unit_Clean_Std",
+      "OS_Complaint_Duration_Months",
+      "OU_Complaint_Duration_Clean_Float",
+      "OU_Complaint_Duration_Unit_Clean_Std",
+      "OU_Complaint_Duration_Months",
+      "Past_Ocular_History_Duration_Clean_Float",
+      "Past_Ocular_History_Duration_Unit_Clean_Std",
+      "Past_Ocular_History_Duration_Months",
+      "Past_Medical_History_Duration_Clean_Float",
+      "Past_Medical_History_Duration_Unit_Clean_Std",
+      "Past_Medical_History_Duration_Months",
+      "OD_DSph_Clean",
+      "OS_DSph_Clean",
+      "OD_DCyl_Clean",
+      "OS_DCyl_Clean",
+      "OD_Axis_Clean",
+      "OS_Axis_Clean",
+      "OD_K1_Clean",
+      "OD_K2_Clean",
+      "OD_K_Axis_Clean",
+      "OS_K1_Clean",
+      "OS_K2_Clean",
+      "OS_K_Axis_Clean",
+      "Preop_OD_UCVA_Distance_Clean_Str",
+      "Preop_OD_UCVA_Distance_Category",
+      "Preop_OD_UCVA_Distance_logMAR",
+      "Preop_OS_UCVA_Distance_Clean_Str",
+      "Preop_OS_UCVA_Distance_Category",
+      "Preop_OS_UCVA_Distance_logMAR",
+      "Preop_OD_BCVA_Distance_Clean_Str",
+      "Preop_OD_BCVA_Distance_Category",
+      "Preop_OD_BCVA_Distance_logMAR",
+      "Preop_OD_BCVA_Near_Clean_Str",
+      "Preop_OD_BCVA_Near_Category",
+      "Preop_OS_BCVA_Distance_Clean_Str",
+      "Preop_OS_BCVA_Distance_Category",
+      "Preop_OS_BCVA_Distance_logMAR",
+      "Preop_OS_BCVA_Near_Clean_Str",
+      "Preop_OS_BCVA_Near_Category"
+    ],
+    "cells_equal": 9787,
+    "cells_changed": 10,
+    "cells_raw_value_now_null": 0,
+    "cells_null_now_filled": 0,
+    "columns_with_changes": [
+      {
+        "clean_col": "Sex",
+        "changed": 2,
+        "raw_value_now_null": 0,
+        "null_now_filled": 0,
+        "change_examples": "feamle -> female; femal -> female"
+      },
+      {
+        "clean_col": "Preop_OD_Pterygium_Type",
+        "changed": 4,
+        "raw_value_now_null": 0,
+        "null_now_filled": 0,
+        "change_examples": "biheaded -> bi-headed"
+      },
+      {
+        "clean_col": "Preop_OS_Pterygium_Type",
+        "changed": 4,
+        "raw_value_now_null": 0,
+        "null_now_filled": 0,
+        "change_examples": "biheaded -> bi-headed"
+      }
+    ]
+  },
+  "clean_patients": {
+    "records": 259,
+    "unique_mrd": 255,
+    "duplicated_mrd": 4,
+    "differing_columns_per_duplicated_mrd": [
+      3,
+      9,
+      10,
+      14
+    ],
+    "records_with_OD_grade": 153,
+    "records_with_OS_grade": 142,
+    "records_with_both_grades": 74,
+    "records_with_no_grade": 38,
+    "records_no_grade_but_type": 9,
+    "records_with_surgery_date": 250,
+    "records_with_surgery_type": 249,
+    "records_with_neither_surgery_field": 9,
+    "surgery_type_values": {
+      "graft suturless": 163,
+      "graft suturless(os)": 31,
+      "graft suturless(od)": 28,
+      "graft": 8,
+      "small incision premium": 2,
+      "graft sutrless": 2,
+      "pterygium with graft": 2,
+      "suturless with graft": 1,
+      "garft suturless": 1,
+      "graft sututreless": 1,
+      "graft suturless + mmc": 1,
+      "pterygium excision + mmc": 1,
+      "pterygium surgery": 1,
+      "pterygium graft suturless": 1,
+      "pterygium graft cag": 1,
+      "graft sustrless": 1,
+      "pterygium": 1,
+      "gs": 1,
+      "graft sutrles": 1,
+      "grs": 1
+    },
+    "surgery_date_formats": {
+      "99-99-9999": 250,
+      "nan": 9
+    },
+    "surgery_date_day_le_12_ambiguous": 100,
+    "recurrent": {
+      "NaN": 254,
+      "No": 3,
+      "Yes": 2
+    },
+    "sex": {
+      "Female": 176,
+      "Male": 83
+    },
+    "age": {
+      "count": 255.0,
+      "mean": 52.3,
+      "std": 12.8,
+      "min": 20.0,
+      "25%": 44.0,
+      "50%": 53.0,
+      "75%": 61.0,
+      "max": 83.0
+    },
+    "OD_type": {
+      "Nasal": 145,
+      "NaN": 105,
+      "Bi-headed": 4,
+      "Temporal": 2,
+      "Pterygium mp": 1,
+      "Regressive": 1,
+      "Atrophic": 1
+    },
+    "OD_grade_raw": {
+      "nan": 106,
+      "2": 83,
+      "3": 33,
+      "1": 32,
+      "2-3": 3,
+      "1-2": 2
+    },
+    "OD_grade_clean_equals_raw": true,
+    "OS_type": {
+      "Nasal": 135,
+      "NaN": 113,
+      "Bi-headed": 5,
+      "Atrophic": 2,
+      "Temporal": 2,
+      "Progressive": 1,
+      "Pterygium mp": 1
+    },
+    "OS_grade_raw": {
+      "nan": 117,
+      "2": 79,
+      "1": 31,
+      "3": 24,
+      "2-3": 3,
+      "1-2": 3,
+      "4": 2
+    },
+    "OS_grade_clean_equals_raw": true,
+    "FollowUp1_Complications": {
+      "normal": 135,
+      "n": 57,
+      "null": 26,
+      "graft edema": 10,
+      "haemorrhagic graft": 6,
+      "graft haemorrhage": 2,
+      "hemorrhagic graft": 2,
+      "mild inflammation donor site": 1,
+      "cataract immature": 1,
+      "glaucoma opn": 1,
+      "watering": 1,
+      "mild graft edema": 1,
+      "od normal": 1,
+      "nasal scar": 1,
+      "nasal scarring": 1,
+      "os stable": 1,
+      "lid edema, scleral thinning": 1,
+      "fundus seen": 1,
+      "od nasal scar": 1,
+      "tessellated fundus ou": 1,
+      "immature cataract": 1,
+      "early cataract changes": 1,
+      "donor site inflammed": 1,
+      "mild edema": 1,
+      "od watering and pain": 1,
+      "??": 1,
+      "mild graft haemorrhage": 1,
+      "allergy": 1
+    },
+    "FollowUp2_Complications": {
+      "normal": 150,
+      "null": 79,
+      "scar": 3,
+      "large scar": 2,
+      "grade 1 nasal ptery": 2,
+      "graft edema": 1,
+      "dryness": 1,
+      "normal, glaucoma review": 1,
+      "early nasal pterygium": 1,
+      "glucoma opinion": 1,
+      "nasal scar": 1,
+      "glaucoma opinion": 1,
+      "recurrent ptery": 1,
+      "glaucoma opn": 1,
+      "stable/normal": 1,
+      "os stable after surgery": 1,
+      "os grade 2 nasal pterygium with scarring": 1,
+      "normal galucoma review needed": 1,
+      "ctaract immature, glaucoma opininon": 1,
+      "sos for other pterygium surgery": 1,
+      "redness, early granuloma": 1,
+      "early cataract changes": 1,
+      "sos for os pterygium": 1,
+      "cataract immature": 1,
+      "cataract surgery": 1,
+      "od again recurrence of pterygium": 1,
+      "immature cataract": 1,
+      "granuloma": 1
+    }
+  },
+  "eye_level": {
+    "rows": 295,
+    "unique_mrd": 217,
+    "eye_counts": {
+      "OD": 153,
+      "OS": 142
+    },
+    "rows_with_duplicate_MRD_Eye": 14,
+    "unique_MRD_Eye": 288,
+    "fully_identical_rows": 2,
+    "eyes_per_patient": {
+      "1": 145,
+      "2": 69,
+      "4": 3
+    },
+    "patients_both_eyes (unique eyes)": 71,
+    "expected_rows_if_one_per_graded_eye": 295,
+    "grade_raw_to_target": {
+      "1": {
+        "1": 63,
+        "1-2": 0,
+        "2": 0,
+        "2-3": 0,
+        "3": 0,
+        "4": 0
+      },
+      "2": {
+        "1": 0,
+        "1-2": 5,
+        "2": 162,
+        "2-3": 0,
+        "3": 0,
+        "4": 0
+      },
+      "3": {
+        "1": 0,
+        "1-2": 0,
+        "2": 0,
+        "2-3": 6,
+        "3": 57,
+        "4": 0
+      },
+      "4": {
+        "1": 0,
+        "1-2": 0,
+        "2": 0,
+        "2-3": 0,
+        "3": 0,
+        "4": 2
+      }
+    },
+    "target_to_binary": {
+      "0": {
+        "1": 63,
+        "2": 167,
+        "3": 0,
+        "4": 0
+      },
+      "1": {
+        "1": 0,
+        "2": 0,
+        "3": 63,
+        "4": 2
+      }
+    },
+    "missing_pct": {
+      "MRD_No": 0.0,
+      "Eye": 0.0,
+      "Age": 0.0,
+      "Sex": 0.0,
+      "Area": 8.5,
+      "Pterygium_Grade_Raw": 0.0,
+      "Pterygium_Grade_Target": 0.0,
+      "Pterygium_Severity_Binary_Target": 0.0,
+      "Symptom_Description": 14.9,
+      "Symptom_Duration_Months": 19.0,
+      "Ocular_History_Disease": 82.7,
+      "Ocular_History_Duration_Months": 91.9,
+      "Medical_History_Description": 75.9,
+      "Medical_History_Duration_Months": 82.0,
+      "UCVA_Distance_logMAR": 9.2,
+      "BCVA_Distance_logMAR": 7.5,
+      "DSph_Clean": 6.4,
+      "DCyl_Clean": 65.8,
+      "Axis_Clean": 65.8,
+      "Lens_Status": 14.9,
+      "K1_Clean": 82.7,
+      "K2_Clean": 83.1,
+      "K_Axis_Clean": 98.0
+    }
+  }
+}

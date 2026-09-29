@@ -1,0 +1,54 @@
+{
+ "high": {
+  "pairs": 41,
+  "images_involved": 82,
+  "groups": 41,
+  "group_size_hist": {
+   "2": 41
+  },
+  "pairs_cross_label": 4,
+  "pairs_cross_split_v1": 19,
+  "pairs_cross_split_v2": 20,
+  "images_involved_by_label": {
+   "No Pterygium": 62,
+   "Pterygium": 20
+  },
+  "groups_after_grouping": 297
+ },
+ "high+moderate": {
+  "pairs": 55,
+  "images_involved": 108,
+  "groups": 53,
+  "group_size_hist": {
+   "2": 51,
+   "3": 2
+  },
+  "pairs_cross_label": 5,
+  "pairs_cross_split_v1": 27,
+  "pairs_cross_split_v2": 28,
+  "images_involved_by_label": {
+   "No Pterygium": 87,
+   "Pterygium": 21
+  },
+  "groups_after_grouping": 283
+ },
+ "all_suspected": {
+  "pairs": 61,
+  "images_involved": 113,
+  "groups": 52,
+  "group_size_hist": {
+   "2": 47,
+   "3": 3,
+   "4": 1,
+   "6": 1
+  },
+  "pairs_cross_label": 5,
+  "pairs_cross_split_v1": 29,
+  "pairs_cross_split_v2": 30,
+  "images_involved_by_label": {
+   "No Pterygium": 92,
+   "Pterygium": 21
+  },
+  "groups_after_grouping": 277
+ }
+}

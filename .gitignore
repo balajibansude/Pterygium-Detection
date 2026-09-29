@@ -1,0 +1,96 @@
+# =====================================================================
+# Pterygium Detection — Git ignore rules
+# Patient/clinical data and image datasets must NEVER be committed.
+# =====================================================================
+
+# ---- Patient / clinical data ---------------------------------------
+Datasets/
+data/
+.env
+.env.*
+!.env.example
+
+# Spreadsheets and tabular data (may contain MRD numbers / clinical fields).
+# Ignored everywhere; only aggregate audit outputs are re-included below.
+*.xlsx
+*.xls
+*.xlsm
+*.ods
+*.csv
+*.tsv
+*.parquet
+*.feather
+*.sav
+*.dta
+~$*
+.~lock.*#
+
+# ---- Images, archives, large datasets ------------------------------
+*.jpg
+*.jpeg
+*.png
+*.bmp
+*.tif
+*.tiff
+*.webp
+*.gif
+*.dcm
+*.zip
+*.tar
+*.tar.gz
+*.tgz
+*.7z
+*.rar
+research/data_analysis/outputs/br/review_sheets/
+
+# ---- Third-party literature (copyrighted PDFs) ---------------------
+Research Papers/
+
+# ---- ML artifacts --------------------------------------------------
+*.pt
+*.pth
+*.ckpt
+*.onnx
+*.h5
+*.hdf5
+*.keras
+*.pkl
+*.joblib
+*.safetensors
+*.npy
+*.npz
+checkpoints/
+weights/
+runs/
+outputs/models/
+wandb/
+mlruns/
+lightning_logs/
+
+# ---- Python --------------------------------------------------------
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# ---- Jupyter -------------------------------------------------------
+.ipynb_checkpoints/
+
+# ---- OS / editor ---------------------------------------------------
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+
+# ---- Re-include: aggregate audit outputs (verified to contain no MRD
+# numbers or patient-level rows). Hospital outputs are listed by name so
+# a future patient-level CSV is never picked up by accident.
+!research/data_analysis/outputs/hospital_clean_missing_pct.csv
+!research/data_analysis/outputs/hospital_raw_vs_clean_columns.csv
+!research/data_analysis/outputs/br_*.csv
+!research/data_analysis/outputs/br/*.csv

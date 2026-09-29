@@ -1,0 +1,127 @@
+{
+  "authoritative_source": "Datasets/BR-Pterygium Dataset.v2i.folder",
+  "unique_images": 338,
+  "class_counts": {
+    "No Pterygium": 200,
+    "Pterygium": 138
+  },
+  "v1_identical_bytes": 338,
+  "split_crosstab_v1_v2": {
+    "train/No Pterygium": {
+      "test": 0,
+      "train": 131,
+      "valid": 0
+    },
+    "train/Pterygium": {
+      "test": 0,
+      "train": 106,
+      "valid": 0
+    },
+    "valid/No Pterygium": {
+      "test": 7,
+      "train": 0,
+      "valid": 62
+    },
+    "valid/Pterygium": {
+      "test": 30,
+      "train": 0,
+      "valid": 2
+    }
+  },
+  "series_by_label": {
+    "No Pterygium": {
+      "image-Mauro-Gobira": 194,
+      "patient": 6
+    },
+    "Pterygium": {
+      "image-Mauro-Gobira": 133,
+      "patient": 5
+    }
+  },
+  "copy_prefix_by_label": {
+    "False": {
+      "No Pterygium": 200,
+      "Pterygium": 0
+    },
+    "True": {
+      "No Pterygium": 0,
+      "Pterygium": 138
+    }
+  },
+  "seq_no_range_by_label": {
+    "min": {
+      "No Pterygium": 1.0,
+      "Pterygium": 1.0
+    },
+    "max": {
+      "No Pterygium": 193.0,
+      "Pterygium": 132.0
+    },
+    "count": {
+      "No Pterygium": 193,
+      "Pterygium": 132
+    }
+  },
+  "missing_seq_numbers": {
+    "No Pterygium": [],
+    "Pterygium": []
+  },
+  "dimensions": "{(640, 640): 338}",
+  "formats": {
+    "JPEG": 338
+  },
+  "modes": {
+    "RGB": 338
+  },
+  "jpeg_quality_est": {
+    "75": 338
+  },
+  "duplicates": {
+    "exact_md5_groups": 0,
+    "pairs_phash_le_4": 0,
+    "pairs_phash_le_8": 18,
+    "pairs_all_hashes_le_10": 5,
+    "pairs_ncc64_ge_0_9": 0,
+    "pairs_ncc64_ge_0_8": 32,
+    "pairs_orb_inliers_ge_25": 1,
+    "pairs_orb_inliers_ge_15": 70,
+    "pairs_mirror_phash_le_8": 23,
+    "orb_evaluated_pairs": 20022,
+    "orb_inlier_quantiles": {
+      "0.5": 5.0,
+      "0.9": 7.0,
+      "0.99": 12.0,
+      "0.999": 17.0,
+      "1.0": 28.0
+    },
+    "ncc64_quantiles": {
+      "0.5": 0.2,
+      "0.9": 0.587,
+      "0.99": 0.718,
+      "0.999": 0.784,
+      "1.0": 0.879
+    }
+  },
+  "related_candidates": {
+    "total_pairs": 528,
+    "by_source": {
+      "adjacent_seq_no": 306,
+      "mutual_top3_appearance": 199,
+      "adjacent_seq_no+mutual_top3_appearance": 17,
+      "same_patient_number": 4,
+      "mutual_top3_appearance+same_patient_number": 2
+    },
+    "cross_label": 97,
+    "cross_split_v1": 227,
+    "cross_split_v2": 238
+  },
+  "outlier_images": 94,
+  "outlier_flag_counts": {
+    "clip_dark_pct+": 82,
+    "clip_bright_pct+": 16,
+    "blur_laplacian_var-": 3,
+    "entropy-": 1,
+    "brightness-": 1,
+    "saturation+": 1
+  }
+}

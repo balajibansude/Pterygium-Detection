@@ -1,0 +1,94 @@
+{
+  "total_files": 676,
+  "corrupt": 0,
+  "v1": {
+    "images": 338,
+    "by_split_label": "{('train', 'No Pterygium'): 131, ('train', 'Pterygium'): 106, ('valid', 'No Pterygium'): 69, ('valid', 'Pterygium'): 32}",
+    "dimensions": "[((640, 640), 338)]",
+    "formats": {
+      "JPEG": 338
+    },
+    "modes": {
+      "RGB": 338
+    },
+    "copy_prefixed": {
+      "No Pterygium": 0,
+      "Pterygium": 138
+    },
+    "exact_dup_groups": 0,
+    "unique_source_stems": 204
+  },
+  "v2": {
+    "images": 338,
+    "by_split_label": "{('test', 'No Pterygium'): 7, ('test', 'Pterygium'): 30, ('train', 'No Pterygium'): 131, ('train', 'Pterygium'): 106, ('valid', 'No Pterygium'): 62, ('valid', 'Pterygium'): 2}",
+    "dimensions": "[((640, 640), 338)]",
+    "formats": {
+      "JPEG": 338
+    },
+    "modes": {
+      "RGB": 338
+    },
+    "copy_prefixed": {
+      "No Pterygium": 0,
+      "Pterygium": 138
+    },
+    "exact_dup_groups": 0,
+    "unique_source_stems": 204
+  },
+  "v1_near_dup_pairs": {
+    "total": 18,
+    "exact_md5": 0,
+    "cross_split": 11,
+    "cross_label (label conflict)": 10,
+    "dist_hist": {
+      "6": 1,
+      "8": 17
+    }
+  },
+  "v1_near_dup_clusters": {
+    "distinct_after_clustering": 321,
+    "cluster_size_hist": "Counter({1: 310, 2: 7, 3: 3, 5: 1})"
+  },
+  "v2_near_dup_pairs": {
+    "total": 18,
+    "exact_md5": 0,
+    "cross_split": 12,
+    "cross_label (label conflict)": 10,
+    "dist_hist": {
+      "6": 1,
+      "8": 17
+    }
+  },
+  "v2_near_dup_clusters": {
+    "distinct_after_clustering": 321,
+    "cluster_size_hist": "Counter({1: 310, 2: 7, 3: 3, 5: 1})"
+  },
+  "v1_v2": {
+    "v1_stems": 204,
+    "v2_stems": 204,
+    "common_stems": 204,
+    "duplicate_stems_within_v1": 134,
+    "duplicate_stems_within_v2": 134,
+    "label_changed": 268,
+    "split_transition": "{('train', 'test'): 23, ('train', 'train'): 381, ('train', 'valid'): 27, ('valid', 'test'): 49, ('valid', 'train'): 50, ('valid', 'valid'): 76}",
+    "identical_md5": 338,
+    "phash_dist_hist": {
+      "0": 338,
+      "14": 4,
+      "16": 4,
+      "18": 18,
+      "20": 14,
+      "22": 16,
+      "24": 20,
+      "26": 22,
+      "28": 40,
+      "30": 32,
+      "32": 36,
+      "34": 34,
+      "36": 12,
+      "38": 6,
+      "40": 10
+    }
+  },
+  "project_pterygium_jpg_min_phash_dist_to_BR": 18
+}
