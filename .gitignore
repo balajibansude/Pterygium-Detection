@@ -46,6 +46,10 @@ research/data_analysis/outputs/br/review_sheets/
 # ---- Third-party literature (copyrighted PDFs) ---------------------
 Research Papers/
 
+# ---- Project documents (kept locally, not versioned) ---------------
+Pterygium_synopsis.docx
+Pterygium Detection updated.pptx
+
 # ---- ML artifacts --------------------------------------------------
 *.pt
 *.pth
