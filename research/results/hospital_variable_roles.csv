@@ -1,0 +1,96 @@
+variable,type,meaning,feature,leakage,notes,role,missing_pct_records
+MRD_No,identifier,Medical record number,No,Identifier,Grouping key for CV only; never a feature; never in tracked outputs,identifier,0.0
+Age,integer,Age in years (visit [CONFIRM]),Yes,Low,Range check 0–110,candidate_feature,0.0
+Sex,categorical,Sex,Yes,Low,Spelling variants normalised to F/M,candidate_feature,0.0
+Area,free text,Place of residence,No,Quasi-identifier,Not normalised (~100 values); re-identification risk,identifier,10.0
+OD_Complaint_Symptom,free text,Presenting complaint,No (needs clinical coding),Low,~30 spellings; some cells hold place names (misaligned entries),unusable,66.8
+OD_Complaint_Duration,number + unit,Complaint duration,Yes (derived months),Low,Parsed with explicit unit dictionary; ranges -> NaN,candidate_feature,69.1
+OD_Complaint_Duration_Unit,number + unit,Complaint duration,Yes (derived months),Low,Parsed with explicit unit dictionary; ranges -> NaN,candidate_feature,69.5
+OS_Complaint_Symptom,free text,Presenting complaint,No (needs clinical coding),Low,~30 spellings; some cells hold place names (misaligned entries),unusable,74.9
+OS_Complaint_Duration,number + unit,Complaint duration,Yes (derived months),Low,Parsed with explicit unit dictionary; ranges -> NaN,candidate_feature,75.3
+OS_Complaint_Duration_Unit,number + unit,Complaint duration,Yes (derived months),Low,Parsed with explicit unit dictionary; ranges -> NaN,candidate_feature,75.3
+OU_Complaint_Symptom,free text,Presenting complaint,No (needs clinical coding),Low,~30 spellings; some cells hold place names (misaligned entries),unusable,59.1
+OU_Complaint_Duration,number + unit,Complaint duration,Yes (derived months),Low,Parsed with explicit unit dictionary; ranges -> NaN,candidate_feature,60.6
+OU_Complaint_Duration_Unit,number + unit,Complaint duration,Yes (derived months),Low,Parsed with explicit unit dictionary; ranges -> NaN,candidate_feature,61.0
+Past_Ocular_History_Eye,free text,Past ocular history,No,Low,82–89% missing; free text,unusable,87.3
+Past_Ocular_History_Disease,free text,Past ocular history,No,Low,82–89% missing; free text,unusable,81.9
+Past_Ocular_History_Duration,free text,Past ocular history,No,Low,82–89% missing; free text,unusable,88.8
+Past_Ocular_History_Duration_Unit,free text,Past ocular history,No,Low,82–89% missing; free text,unusable,89.2
+Past_Ocular_History_Past_Surgery,empty,Past surgery,No,–,100% empty,unusable,100.0
+Past_Ocular_History_Surgery_Date,empty,Past surgery,No,–,100% empty,unusable,100.0
+Past_Medical_History_Description,free text,Systemic history,No (needs coding),Low,77–82% missing; 'Nil' vs missing ambiguous,unusable,76.8
+Past_Medical_History_Duration,free text,Systemic history,No (needs coding),Low,77–82% missing; 'Nil' vs missing ambiguous,unusable,81.9
+Past_Medical_History_Duration_Unit,free text,Systemic history,No (needs coding),Low,77–82% missing; 'Nil' vs missing ambiguous,unusable,81.9
+Past_Medical_History_Past_Surgery,empty,Past surgery,No,–,100% empty,unusable,100.0
+Past_Medical_History_Surgery_Date,empty,Past surgery,No,–,100% empty,unusable,100.0
+Preop_Pterygium_Recurrent,Yes/No,Recurrent pterygium [CONFIRM],No,Low,98% missing,unusable,98.1
+Preop_OD_UCVA_Distance,Snellen text,Pre-op uncorrected distance VA,Yes (logMAR + non-Snellen flag),Low,"CF/HM kept as flag, logMAR NaN (convention unconfirmed, H18)",candidate_feature,1.9
+Preop_OS_UCVA_Distance,Snellen text,Pre-op uncorrected distance VA,Yes (logMAR + non-Snellen flag),Low,"CF/HM kept as flag, logMAR NaN (convention unconfirmed, H18)",candidate_feature,1.9
+Preop_OD_BCVA_Distance,Snellen text,Pre-op best-corrected distance VA,Yes (logMAR + non-Snellen flag),Low,As above,candidate_feature,3.9
+Preop_OD_BCVA_Near,N-notation,Pre-op near VA,"Yes (N number, ordinal)",Low,'less than N36' -> NaN + flag,candidate_feature,3.9
+Preop_OS_BCVA_Distance,Snellen text,Pre-op best-corrected distance VA,Yes (logMAR + non-Snellen flag),Low,As above,candidate_feature,4.2
+Preop_OS_BCVA_Near,N-notation,Pre-op near VA,"Yes (N number, ordinal)",Low,'less than N36' -> NaN + flag,candidate_feature,4.2
+Preop_OD_Refraction_DSph,numeric text,Pre-op sphere (D),Yes,Low,"`--` placeholder -> NaN + flag (meaning unconfirmed, H19)",candidate_feature,7.7
+Preop_OD_Refraction_DCyl,numeric text,Pre-op cylinder (D),Yes,Low,Mostly negative; a few positive values (sign convention [CONFIRM]); `--` -> NaN + flag,candidate_feature,54.4
+Preop_OD_Refraction_Axis,numeric text,Pre-op cylinder axis (deg),No,Low,Only meaningful with cylinder; periodic; excluded from primary features,unusable,54.1
+Preop_Empty_Col_34,empty,Spacer,No,–,100% empty,unusable,100.0
+Preop_OS_Refraction_DSph,numeric text,Pre-op sphere (D),Yes,Low,"`--` placeholder -> NaN + flag (meaning unconfirmed, H19)",candidate_feature,7.3
+Preop_OS_Refraction_DCyl,numeric text,Pre-op cylinder (D),Yes,Low,Mostly negative; a few positive values (sign convention [CONFIRM]); `--` -> NaN + flag,candidate_feature,62.5
+Preop_OS_Refraction_Axis,numeric text,Pre-op cylinder axis (deg),No,Low,Only meaningful with cylinder; periodic; excluded from primary features,unusable,62.5
+Preop_Empty_Col_38,empty,Spacer,No,–,100% empty,unusable,100.0
+Preop_OD_Lens_Status,free text,Crystalline lens status,Yes (normalised categories),Low,Spelling-only normalisation; clear vs normal kept separate (H20),candidate_feature,19.7
+Preop_OS_Lens_Status,free text,Crystalline lens status,Yes (normalised categories),Low,Spelling-only normalisation; clear vs normal kept separate (H20),candidate_feature,18.9
+Preop_Empty_Col_41,empty,Spacer,No,–,100% empty,unusable,100.0
+Preop_OD_Pterygium_Type,categorical,Pterygium type,No (primary),Moderate: same-exam lesion descriptor,>94% Nasal; mixes location/activity; 'mp' undefined,unusable,40.5
+Preop_OD_Pterygium_Grade,ordinal text,Pterygium grade (scale undocumented),No,Target,"Values 1, 1-2, 2, 2-3, 3, 4; meaning [CLINICAL CONFIRMATION]",target_candidate,40.9
+Preop_OS_Pterygium_Type,categorical,Pterygium type,No (primary),Moderate: same-exam lesion descriptor,>94% Nasal; mixes location/activity; 'mp' undefined,unusable,43.6
+Preop_OS_Pterygium_Grade,ordinal text,Pterygium grade (scale undocumented),No,Target,"Values 1, 1-2, 2, 2-3, 3, 4; meaning [CLINICAL CONFIRMATION]",target_candidate,45.2
+Preop_OD_Keratometry_K1,numeric,Keratometry,No,Low,86–98% missing,unusable,85.7
+Preop_OD_Keratometry_K2,numeric,Keratometry,No,Low,86–98% missing,unusable,85.7
+Preop_OD_Keratometry_Axis,numeric,Keratometry,No,Low,86–98% missing,unusable,98.1
+Preop_OS_Keratometry_K1,numeric,Keratometry,No,Low,86–98% missing,unusable,87.6
+Preop_OS_Keratometry_K2,numeric,Keratometry,No,Low,86–98% missing,unusable,88.0
+Preop_OS_Keratometry_Axis,numeric,Keratometry,No,Low,86–98% missing,unusable,98.5
+Surgery_Date,date text dd-mm-yyyy,Date of pterygium surgery,No,Post-treatment / administrative,"Treatment received, not a pre-op feature",post_treatment,3.5
+Surgery_Type,free text,Procedure performed,No,Post-treatment,"Treatment received, not an indication (MASTER §7)",post_treatment,3.9
+Surgery_Empty_Col_54,numeric,Unlabelled,No,–,Single value (92); meaning [CONFIRM],unusable,99.6
+FollowUp1_Date,date text,Follow-up visit date,No,Post-treatment,Post-operative,post_treatment,5.8
+FollowUp1_OD_UCVA_Distance,Snellen/N,Post-op visual acuity,No (outcome only),LEAKAGE for pre-op targets,Post-operative,leakage,18.5
+FollowUp1_OS_UCVA_Distance,Snellen/N,Post-op visual acuity,No (outcome only),LEAKAGE for pre-op targets,Post-operative,leakage,20.8
+FollowUp1_OD_BCVA_Distance,Snellen/N,Post-op visual acuity,No (outcome only),LEAKAGE for pre-op targets,Post-operative,leakage,70.3
+FollowUp1_OD_BCVA_Near,Snellen/N,Post-op visual acuity,No (outcome only),LEAKAGE for pre-op targets,Post-operative,leakage,69.9
+FollowUp1_OS_BCVA_Distance,Snellen/N,Post-op visual acuity,No (outcome only),LEAKAGE for pre-op targets,Post-operative,leakage,70.3
+FollowUp1_OS_BCVA_Near,Snellen/N,Post-op visual acuity,No (outcome only),LEAKAGE for pre-op targets,Post-operative,leakage,69.9
+FollowUp1_OD_Refraction_DSph,numeric,Post-op refraction,No,LEAKAGE for pre-op targets,Post-operative,leakage,74.1
+FollowUp1_OD_Refraction_DCyl,numeric,Post-op refraction,No,LEAKAGE for pre-op targets,Post-operative,leakage,85.7
+FollowUp1_OD_Refraction_Axis,numeric,Post-op refraction,No,LEAKAGE for pre-op targets,Post-operative,leakage,85.7
+FollowUp1_Empty_Col_65,empty,Spacer / unlabelled,No,–,≈100% empty,unusable,100.0
+FollowUp1_OS_Refraction_DSph,numeric,Post-op refraction,No,LEAKAGE for pre-op targets,Post-operative,leakage,73.7
+FollowUp1_OS_Refraction_DCyl,numeric,Post-op refraction,No,LEAKAGE for pre-op targets,Post-operative,leakage,86.9
+FollowUp1_OS_Refraction_Axis,numeric,Post-op refraction,No,LEAKAGE for pre-op targets,Post-operative,leakage,86.9
+FollowUp1_Empty_Col_69,empty,Spacer / unlabelled,No,–,≈100% empty,unusable,100.0
+FollowUp1_Complications,free text,Post-op findings,No (outcome only),LEAKAGE for pre-op targets,"'n', '??' undefined",leakage,10.0
+FollowUp1_Empty_Col_71,empty,Spacer / unlabelled,No,–,≈100% empty,unusable,100.0
+FollowUp2_Date,date text,Follow-up visit date,No,Post-treatment,Post-operative,post_treatment,22.8
+FollowUp2_OD_UCVA_Distance,Snellen/N,Post-op visual acuity,No (outcome only),LEAKAGE for pre-op targets,Post-operative,leakage,23.6
+FollowUp2_OS_UCVA_Distance,Snellen/N,Post-op visual acuity,No (outcome only),LEAKAGE for pre-op targets,Post-operative,leakage,23.9
+FollowUp2_OD_BCVA_Distance,Snellen/N,Post-op visual acuity,No (outcome only),LEAKAGE for pre-op targets,Post-operative,leakage,30.9
+FollowUp2_OD_BCVA_Near,Snellen/N,Post-op visual acuity,No (outcome only),LEAKAGE for pre-op targets,Post-operative,leakage,31.3
+FollowUp2_OS_BCVA_Distance,Snellen/N,Post-op visual acuity,No (outcome only),LEAKAGE for pre-op targets,Post-operative,leakage,31.3
+FollowUp2_OS_BCVA_Near,Snellen/N,Post-op visual acuity,No (outcome only),LEAKAGE for pre-op targets,Post-operative,leakage,31.3
+FollowUp2_OD_Refraction_DSph,numeric,Post-op refraction,No,LEAKAGE for pre-op targets,Post-operative,leakage,34.7
+FollowUp2_OD_Refraction_DCyl,numeric,Post-op refraction,No,LEAKAGE for pre-op targets,Post-operative,leakage,61.8
+FollowUp2_OD_Refraction_Axis,numeric,Post-op refraction,No,LEAKAGE for pre-op targets,Post-operative,leakage,61.8
+FollowUp2_Empty_Col_82,empty,Spacer / unlabelled,No,–,≈100% empty,unusable,100.0
+FollowUp2_OS_Refraction_DSph,numeric,Post-op refraction,No,LEAKAGE for pre-op targets,Post-operative,leakage,35.5
+FollowUp2_OS_Refraction_DCyl,numeric,Post-op refraction,No,LEAKAGE for pre-op targets,Post-operative,leakage,67.2
+FollowUp2_OS_Refraction_Axis,numeric,Post-op refraction,No,LEAKAGE for pre-op targets,Post-operative,leakage,67.2
+FollowUp2_Empty_Col_86,empty,Spacer / unlabelled,No,–,≈100% empty,unusable,100.0
+FollowUp2_Complications,free text,Post-op findings,No (outcome only),LEAKAGE for pre-op targets,"'n', '??' undefined",leakage,30.5
+FollowUp2_Empty_Col_88,empty,Spacer / unlabelled,No,–,≈100% empty,unusable,100.0
+FollowUp2_Empty_Col_89,empty,Spacer / unlabelled,No,–,≈100% empty,unusable,100.0
+FollowUp2_Empty_Col_90,empty,Spacer / unlabelled,No,–,≈100% empty,unusable,100.0
+FollowUp2_Empty_Col_91,empty,Spacer / unlabelled,No,–,≈100% empty,unusable,100.0
+FollowUp2_Empty_Col_92,empty,Spacer / unlabelled,No,–,≈100% empty,unusable,100.0
+FollowUp2_Empty_Col_93,empty,Spacer / unlabelled,No,–,≈100% empty,unusable,100.0
+FollowUp2_Unnamed_94_Complication_Ref,empty,Spacer / unlabelled,No,–,≈100% empty,unusable,99.6

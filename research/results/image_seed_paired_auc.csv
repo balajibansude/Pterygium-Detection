@@ -1,0 +1,10 @@
+seed,comparison,auc_diff,ci95_low,ci95_high,ci_excludes_0
+20261001,convnext_tiny - densenet121,0.0647,0.0354,0.0978,True
+20261001,convnext_tiny - resnet50,0.0731,0.0397,0.1097,True
+20261001,convnext_tiny - efficientnet_b0,0.1226,0.0808,0.166,True
+20261002,convnext_tiny - densenet121,0.0259,-0.0096,0.0589,False
+20261002,convnext_tiny - resnet50,0.039,0.0013,0.0709,True
+20261002,convnext_tiny - efficientnet_b0,0.0847,0.045,0.1275,True
+20261003,convnext_tiny - densenet121,0.0401,0.0114,0.0734,True
+20261003,convnext_tiny - resnet50,0.0361,0.0093,0.0669,True
+20261003,convnext_tiny - efficientnet_b0,0.1045,0.0618,0.1486,True

@@ -1,0 +1,5 @@
+model,original_auc,rerun_auc,max_abs_prob_diff,mean_abs_prob_diff
+convnext_tiny,0.95692,0.95692,0.0,0.0
+densenet121,0.89226,0.89226,0.0,0.0
+resnet50,0.88385,0.88385,0.0,0.0
+efficientnet_b0,0.83436,0.83436,0.0,0.0

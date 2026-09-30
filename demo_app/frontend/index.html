@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI-Assisted Pterygium Detection</title>
+<link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <p class="overline">Pterygium Detection Research Project</p>
+    <h1>AI-Assisted Pterygium Detection</h1>
+    <p class="disclaimer" role="note">
+      <strong>Research demonstration only.</strong> Not a medical device and not a diagnosis.
+      Results must be reviewed by a qualified ophthalmologist. Do not upload images containing names or other identifiers.
+    </p>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- 1. Upload -->
+  <section class="card" id="upload-card" aria-labelledby="upload-title">
+    <h2 id="upload-title">1 · Upload an eye photograph</h2>
+    <div id="dropzone" class="dropzone" tabindex="0" role="button" aria-describedby="formats">
+      <input type="file" id="file-input" accept="image/jpeg,image/png,image/webp,image/bmp" hidden>
+      <div id="drop-empty">
+        <svg class="drop-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4m0 0-4 4m4-4 4 4M4 16v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <p class="drop-main">Drag and drop an image here</p>
+        <p class="drop-or">or</p>
+        <button type="button" class="btn btn-secondary" id="choose-btn">Choose image</button>
+      </div>
+      <div id="drop-preview" hidden>
+        <img id="preview-img" alt="Uploaded image preview">
+        <div class="preview-meta">
+          <span id="preview-info"></span>
+          <button type="button" class="btn btn-link" id="remove-btn">Remove / choose another</button>
+        </div>
+      </div>
+    </div>
+    <p class="hint" id="formats">Supported: JPEG, PNG, WEBP, BMP · up to <span id="max-mb">20</span> MB. External close-up photograph of one eye, similar to the training images. The image is analysed in memory and not stored.</p>
+    <p class="error" id="upload-error" role="alert" hidden></p>
+    <div class="actions">
+      <button type="button" class="btn btn-primary" id="analyze-btn" disabled>Analyze image</button>
+    </div>
+  </section>
+
+  <!-- 2. Progress -->
+  <section class="card" id="progress-card" hidden aria-labelledby="progress-title">
+    <h2 id="progress-title">2 · Analysis progress</h2>
+    <ol class="steps" id="steps">
+      <li data-step="Image quality"><span class="dot"></span><span class="step-name">Image quality</span><span class="step-status">pending</span></li>
+      <li data-step="Preprocessing"><span class="dot"></span><span class="step-name">Preprocessing</span><span class="step-status">pending</span></li>
+      <li data-step="Deep learning detection"><span class="dot"></span><span class="step-name">Deep learning detection</span><span class="step-status">pending</span></li>
+      <li data-step="Explainability"><span class="dot"></span><span class="step-name">Explainability</span><span class="step-status">pending</span></li>
+      <li data-step="Report generation"><span class="dot"></span><span class="step-name">Report generation</span><span class="step-status">pending</span></li>
+    </ol>
+    <p class="error" id="error-msg" role="alert" hidden></p>
+    <ul class="fail-quality" id="fail-quality-list" hidden></ul>
+  </section>
+
+  <div id="results" hidden>
+
+    <!-- 3. Result -->
+    <section class="card result-card" id="result-card" aria-labelledby="result-headline">
+      <p class="overline">AI Screening Result</p>
+      <h2 id="result-headline" class="result-headline"></h2>
+      <div class="prob-block">
+        <div class="prob-row">
+          <span>Model Probability <span class="muted">(of <em>Pterygium</em>)</span></span>
+          <strong id="prob-value"></strong>
+        </div>
+        <div class="prob-bar" aria-hidden="true">
+          <div class="prob-fill" id="prob-fill"></div>
+          <div class="prob-threshold" id="prob-threshold"><span>threshold</span></div>
+        </div>
+        <dl class="kv">
+          <div><dt>Classification</dt><dd id="class-value"></dd></div>
+          <div><dt>Decision threshold</dt><dd id="thr-value"></dd></div>
+          <div><dt>Agreement of the 5 fold models</dt><dd id="fold-value"></dd></div>
+        </dl>
+        <p class="note" id="borderline-note" hidden>
+          The probability is close to the decision threshold (within 0.10). Treat this result as uncertain.
+        </p>
+        <p class="note subtle">The probability is the model's output score for this dataset. It is not a calibrated clinical risk.</p>
+      </div>
+
+      <div class="figures">
+        <figure>
+          <img id="orig-img" alt="Uploaded image">
+          <figcaption>Uploaded image</figcaption>
+        </figure>
+        <figure>
+          <img id="input-img" alt="Model input (224 × 224)">
+          <figcaption>Model input (224 × 224, as preprocessed)</figcaption>
+        </figure>
+        <figure>
+          <img id="cam-img" alt="Attention Visualization (Grad-CAM)">
+          <figcaption>Attention Visualization (Grad-CAM)</figcaption>
+        </figure>
+      </div>
+      <p class="note subtle" id="cam-note">
+        Warmer colours mark regions that most increased the model's <em>Pterygium</em> score. Grad-CAM is an interpretability aid
+        at low resolution (7×7 grid). It does <strong>not</strong> show that the model is looking at the pathological lesion,
+        and it is not a lesion segmentation. For a "No Pterygium" result, the map is usually weak and diffuse.
+      </p>
+
+      <details class="quality" id="quality-details">
+        <summary>Image quality check: <span id="quality-summary"></span></summary>
+        <ul id="quality-list"></ul>
+        <p class="note subtle">These heuristic checks compare the photo with the training images. They are not a validated
+          gradeability assessment, and they cannot confirm that the photo shows an eye: the model returns a score for any image.</p>
+      </details>
+    </section>
+
+    <!-- 4. Clinical interpretation -->
+    <section class="card" aria-labelledby="interp-title">
+      <h2 id="interp-title">Clinical interpretation</h2>
+      <p id="interp-text"></p>
+      <p class="callout">This result is intended for research/decision-support demonstration and should be reviewed by a qualified ophthalmologist.</p>
+    </section>
+
+    <!-- 5. Severity / extent -->
+    <section class="card" aria-labelledby="sev-title">
+      <h2 id="sev-title">Severity / extent</h2>
+      <p class="status-line"><strong>Image-based severity grading is not validated in the current dataset.</strong> <span id="sev-status"></span></p>
+      <p>The image dataset used to train this model (BR-Pterygium) contains only <em>Pterygium / No Pterygium</em> labels.
+        It has no severity, grade, extent or corneal-involvement labels, so the model produces <strong>no severity output</strong>,
+        and none is estimated here.</p>
+      <div class="subpanel">
+        <h3>Exploratory clinical severity model <span class="tag">not available as a live prediction</span></h3>
+        <p>Separately, machine-learning models were explored on a hospital clinical dataset to study associations between
+          pre-operative variables and the hospital's <strong>recorded grade labels 1 / 2 / 3</strong>. The grading scale is
+          undocumented, so these labels are not interpreted as mild / moderate / severe.</p>
+        <ul class="compact">
+          <li><strong>Why there is no live prediction:</strong> the experiment produced cross-validated estimates only, and no
+            final model was fitted or validated for use. Its performance is modest: <span id="tab-perf"></span></li>
+          <li><strong>Variables it used</strong> (pre-operative): age, sex, uncorrected and best-corrected distance visual acuity (logMAR),
+            near visual acuity, sphere, cylinder, lens status and complaint duration.</li>
+          <li><strong>Separate from this image result:</strong> it is not linked to, and never combined with, the image result.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 6. Treatment decision support -->
+    <section class="card" aria-labelledby="tx-title">
+      <h2 id="tx-title">Treatment decision support</h2>
+      <p class="status-line"><strong>Treatment cannot be determined from this image alone.</strong></p>
+      <p>This AI outputs only a <em>Pterygium / No Pterygium</em> screening score. It does not assess, and was not trained on,
+        any of the factors an ophthalmologist typically considers when deciding on management, such as:</p>
+      <ul class="factors">
+        <li>Clinical (slit-lamp) examination</li>
+        <li>Visual symptoms</li>
+        <li>Visual acuity</li>
+        <li>Lesion characteristics</li>
+        <li>Corneal involvement</li>
+        <li>Ocular irritation</li>
+        <li>Progression over time</li>
+        <li>Recurrence / previous surgery</li>
+        <li>Patient-specific factors</li>
+      </ul>
+      <p class="callout"><strong>Clinical Evaluation Recommended:</strong> the recommended next step is clinical evaluation by an ophthalmologist.</p>
+      <p class="note subtle">This is a research demonstration, not an autonomous treatment recommendation. It gives no advice on surgery or medication.</p>
+    </section>
+
+    <!-- 7. Report -->
+    <section class="card" id="report" aria-labelledby="report-title">
+      <div class="report-head">
+        <h2 id="report-title">Detailed report</h2>
+        <button type="button" class="btn btn-secondary no-print" id="print-btn">Download / print report (PDF)</button>
+      </div>
+      <div class="report-body">
+        <p class="report-banner">RESEARCH DEMONSTRATION: NOT A DIAGNOSIS · AI Screening Result for review by a qualified ophthalmologist</p>
+        <table class="report-table">
+          <tbody>
+            <tr><th>Image ID</th><td id="r-id"></td></tr>
+            <tr><th>Analysis timestamp (UTC)</th><td id="r-time"></td></tr>
+            <tr><th>Image quality result</th><td id="r-quality"></td></tr>
+            <tr><th>AI detection result</th><td id="r-result"></td></tr>
+            <tr><th>Model Probability (Pterygium)</th><td id="r-prob"></td></tr>
+            <tr><th>Model used</th><td id="r-model"></td></tr>
+            <tr><th>Preprocessing</th><td id="r-prep"></td></tr>
+            <tr><th>Image-based severity</th><td>Image-based severity grading is not validated in the current dataset (no severity labels); not assessed.</td></tr>
+            <tr><th>Clinical-data result</th><td>No clinical data supplied; the exploratory clinical model is not deployed.</td></tr>
+            <tr><th>Treatment</th><td>Treatment cannot be determined from this image alone.</td></tr>
+            <tr><th>Suggested next step</th><td>Clinical Evaluation Recommended (by an ophthalmologist).</td></tr>
+          </tbody>
+        </table>
+        <div class="report-figures">
+          <figure><img id="r-input" alt="Model input"><figcaption>Model input</figcaption></figure>
+          <figure><img id="r-cam" alt="Attention Visualization"><figcaption>Attention Visualization (Grad-CAM; interpretability aid only)</figcaption></figure>
+        </div>
+        <h3>Model performance in research (internal validation)</h3>
+        <p id="r-perf"></p>
+        <h3>Limitations</h3>
+        <ul class="compact">
+          <li>The model was trained on one small public dataset (338 images). The locked internal test set has 67 images, so confidence intervals are wide.</li>
+          <li>Its labels are the dataset's folder labels. Their clinical reference standard is unknown, and some are ambiguous.</li>
+          <li>There has been no external or prospective validation. Performance on other cameras, slit-lamp images or populations is unknown.</li>
+          <li>The model gives a score for any image and cannot recognise non-eye or unsuitable photographs.</li>
+          <li>Blur, fingers retracting the eyelids, and framing or zoom can change the result.</li>
+          <li>Grad-CAM does not prove that the lesion was used.</li>
+          <li>There is no severity, surgery or treatment output, and no combined image + clinical model.</li>
+        </ul>
+        <h3>Validation disclaimer</h3>
+        <p>This output comes from a research prototype evaluated only by internal validation. It is not a clinically validated
+          diagnostic device. It is intended for research/decision-support demonstration and should be reviewed by a qualified ophthalmologist.</p>
+      </div>
+    </section>
+  </div>
+
+  <!-- 8. How AI is used -->
+  <section class="card" aria-labelledby="ai-title">
+    <h2 id="ai-title">How AI is used</h2>
+    <div class="two-col">
+      <div>
+        <h3>Deep learning (this page)</h3>
+        <p>The uploaded eye image is analyzed by a CNN-based deep learning model. Multiple pretrained CNN architectures were
+          experimentally compared, and ConvNeXt-Tiny was selected under the predefined development protocol.</p>
+        <p class="note subtle" id="dl-detail"></p>
+      </div>
+      <div>
+        <h3>Machine learning (research only)</h3>
+        <p>Structured clinical information was separately analyzed using machine-learning models to explore relationships with
+          the hospital's recorded grade labels.</p>
+        <p class="note subtle">Models explored: logistic regression, ordinal logistic regression, random forest, LightGBM and SVM,
+          with patient-grouped cross-validation.</p>
+      </div>
+    </div>
+    <p class="callout">These two components were evaluated separately. A validated multimodal image + clinical model was not trained
+      because the available datasets do not provide reliable image-to-patient/eye linkage.</p>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p id="footer-model">Model: ConvNeXt-Tiny</p>
+    <p>Research demonstration · internal validation only · not for clinical use.</p>
+  </div>
+</footer>
+
+<script src="/static/app.js"></script>
+</body>
+</html>

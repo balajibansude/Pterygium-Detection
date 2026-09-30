@@ -1,0 +1,139 @@
+{
+  "input_sha256": "3bd42f91920c182a677d18c2045b03a3cb4d9cc7b240491b7687b82a10c65db9",
+  "raw_body_rows": 803,
+  "nonempty_rows": 322,
+  "records_with_mrd": 259,
+  "rows_without_mrd_nonempty": 63,
+  "unique_mrd": 255,
+  "mrd_repeated": 4,
+  "graded_eye_rows": 295,
+  "unique_mrd_eye": 288,
+  "repeated_mrd_eye_keys": 7,
+  "rows_in_repeated_keys": 14,
+  "exact_duplicate_eye_rows": 5,
+  "patients_with_graded_eye": 217,
+  "eyes_by_laterality": {
+    "OD": 153,
+    "OS": 142
+  },
+  "grade_raw_counts": {
+    "2": 162,
+    "1": 63,
+    "3": 57,
+    "2-3": 6,
+    "1-2": 5,
+    "4": 2
+  },
+  "records_with_surgery_date": 250,
+  "records_with_surgery_type": 249,
+  "records_stating_operated_eye": 59,
+  "role_counts": {
+    "unusable": 41,
+    "leakage": 26,
+    "candidate_feature": 20,
+    "post_treatment": 4,
+    "identifier": 2,
+    "target_candidate": 2
+  },
+  "eye_feature_missing_pct": {
+    "age": 0.0,
+    "sex": 0.0,
+    "ucva_logmar": 9.2,
+    "ucva_non_snellen": 0.0,
+    "bcva_logmar": 7.5,
+    "bcva_non_snellen": 0.0,
+    "near_n": 6.8,
+    "near_below_n36": 0.0,
+    "dsph": 6.4,
+    "dcyl": 65.8,
+    "refraction_placeholder": 0.0,
+    "lens_status": 14.9,
+    "complaint_months": 17.3,
+    "complaint_source": 0.0
+  },
+  "complaint_source_counts": {
+    "eye": 122,
+    "OU": 122,
+    "none": 51
+  },
+  "lens_status_counts": {
+    "clear": 88,
+    "immature_cataract": 60,
+    "early_cataract_changes": 48,
+    "NaN": 44,
+    "normal": 43,
+    "cataract": 5,
+    "cortical_cataract": 4,
+    "cortical_and_immature_cataract": 3
+  },
+  "checks": {
+    "age": {
+      "min": 20.0,
+      "max": 83.0,
+      "impossible(<0 or >110)": 0
+    },
+    "OD_refraction": {
+      "dsph_range": [
+        -5.75,
+        11.0
+      ],
+      "dsph_|>|8D": 1,
+      "dcyl_range": [
+        -5.0,
+        1.5
+      ],
+      "dcyl_positive": 2,
+      "axis_outside_0_180": 0,
+      "k_outside_35_55": 1
+    },
+    "OD_UCVA_Distance_categories": {
+      "snellen": 237,
+      "CF": 16,
+      "missing": 5,
+      "HM": 1
+    },
+    "OD_BCVA_Distance_categories": {
+      "snellen": 242,
+      "missing": 10,
+      "CF": 6,
+      "HM": 1
+    },
+    "OS_refraction": {
+      "dsph_range": [
+        -6.0,
+        4.5
+      ],
+      "dsph_|>|8D": 0,
+      "dcyl_range": [
+        -7.0,
+        0.75
+      ],
+      "dcyl_positive": 2,
+      "axis_outside_0_180": 0,
+      "k_outside_35_55": 0
+    },
+    "OS_UCVA_Distance_categories": {
+      "snellen": 237,
+      "CF": 16,
+      "missing": 5,
+      "HM": 1
+    },
+    "OS_BCVA_Distance_categories": {
+      "snellen": 239,
+      "missing": 11,
+      "CF": 8,
+      "HM": 1
+    },
+    "dates": {
+      "surgery_unparseable_nonempty": 0,
+      "surgery_year_range": [
+        2021,
+        2025
+      ],
+      "fu1_before_surgery": 1,
+      "fu2_before_fu1": 0
+    },
+    "lens_unmapped": [],
+    "complaint_cells_equal_to_an_Area_value": 2
+  }
+}

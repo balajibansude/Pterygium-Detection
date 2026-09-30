@@ -4,9 +4,13 @@ Development and evaluation of AI methods for pterygium detection and severity as
 
 ## Current status
 
-**Stage: Dataset audit completed; model training not started.**
+**Stage: research experimentation complete — internal validation only. Clinical/label validation items are still open; this is not a clinically validated system.**
 
-No models have been trained, no train/test splits have been created, and no data has been preprocessed. No results exist yet.
+- **Image model:** ConvNeXt-Tiny was selected under the predefined development-only protocol for BR-Pterygium binary detection. Dev OOF AUC 0.948 ± 0.010 (3 seeds); locked-test ROC-AUC 0.969 [0.924, 0.997]. It is not statistically distinguishable from DenseNet121 on the locked test set.
+- **Hospital data:** the recorded-grade (1 / 2 / 3) experiment is exploratory only.
+- **Multimodal:** not possible with the current data.
+
+Start with `research/final/README.md`.
 
 ## Datasets
 
@@ -22,8 +26,12 @@ All datasets live in `Datasets/`, which is excluded from version control. Patien
 
 ```
 research/
-├── reports/         # dataset audit reports, data dictionary, manifest, cleaning plan
+├── final/           # final research package: summary, results tables, methodology, claims, status
+├── reports/         # dataset audit and experiment reports
+├── results/         # aggregate result CSVs/JSON and ROC/calibration figures (no patient-level rows)
+├── modeling/        # splits, image and tabular pipelines, post-training analyses
 └── data_analysis/   # read-only audit scripts and their aggregate outputs
+demo_app/            # one-page research demonstration (frozen ConvNeXt-Tiny); see research/final/README.md §11–§12
 ```
 
-Start with `research/reports/MASTER_DATA_AUDIT_REPORT.md`.
+Model checkpoints and per-image artifacts live in `artifacts/`, and patient-level tables in `data/`. Both are git-ignored.

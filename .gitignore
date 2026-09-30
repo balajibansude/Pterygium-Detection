@@ -69,6 +69,8 @@ runs/
 outputs/models/
 wandb/
 mlruns/
+# Experiment artifacts: checkpoints, per-sample predictions, heatmaps over patient images
+artifacts/
 lightning_logs/
 
 # ---- Python --------------------------------------------------------
@@ -98,3 +100,7 @@ Thumbs.db
 !research/data_analysis/outputs/hospital_raw_vs_clean_columns.csv
 !research/data_analysis/outputs/br_*.csv
 !research/data_analysis/outputs/br/*.csv
+# Aggregate model results (metrics per model; no per-patient or per-eye rows)
+!research/results/*.csv
+# BR split manifests: image_id (sha256 prefix), label, group, split only — no filenames, no MRD
+!research/modeling/splits/manifests/*.csv

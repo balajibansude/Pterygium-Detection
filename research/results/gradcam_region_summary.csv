@@ -1,0 +1,9 @@
+model,outcome,n,ellipse_mass_mean,box60_mass_mean,border10_mass_mean,cam_peak_in_ellipse_frac
+convnext_tiny,TP,24,0.636,0.712,0.114,1.0
+convnext_tiny,TN,36,0.261,0.299,0.399,0.333
+convnext_tiny,FP,3,0.523,0.569,0.217,1.0
+convnext_tiny,FN,4,0.374,0.433,0.322,0.75
+densenet121,TP,27,0.649,0.696,0.112,0.963
+densenet121,TN,31,0.133,0.191,0.486,0.032
+densenet121,FP,8,0.426,0.491,0.238,0.625
+densenet121,FN,1,0.451,0.489,0.231,1.0

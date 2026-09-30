@@ -1,0 +1,49 @@
+{
+  "seed_test": 20260929,
+  "seed_cv": 20260930,
+  "near_duplicate_edges": 0,
+  "primary": {
+    "images": 338,
+    "groups": 283,
+    "multi_image_groups": 53,
+    "mixed_label_groups": 5,
+    "dev": {
+      "images": 271,
+      "groups": 227,
+      "pterygium": 110,
+      "no_pterygium": 161
+    },
+    "test": {
+      "images": 67,
+      "groups": 56,
+      "pterygium": 28,
+      "no_pterygium": 39
+    },
+    "cv_folds": {
+      "0": {
+        "images": 51,
+        "pterygium": 22
+      },
+      "1": {
+        "images": 56,
+        "pterygium": 22
+      },
+      "2": {
+        "images": 57,
+        "pterygium": 23
+      },
+      "3": {
+        "images": 56,
+        "pterygium": 20
+      },
+      "4": {
+        "images": 51,
+        "pterygium": 23
+      }
+    }
+  },
+  "low_confidence_pairs": 6,
+  "test_images_with_low_conf_link_to_dev": [
+    "b1d3ca75a8d2"
+  ]
+}

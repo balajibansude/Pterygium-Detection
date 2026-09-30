@@ -1,0 +1,58 @@
+{
+  "source": "Datasets/BR-Pterygium Dataset.v2i.folder",
+  "images": 338,
+  "class_counts": {
+    "No Pterygium": 200,
+    "Pterygium": 138
+  },
+  "roboflow_v2_split_by_class": [
+    {
+      "roboflow_split_v2": "test",
+      "label_name": "No Pterygium",
+      "n": 7
+    },
+    {
+      "roboflow_split_v2": "test",
+      "label_name": "Pterygium",
+      "n": 30
+    },
+    {
+      "roboflow_split_v2": "train",
+      "label_name": "No Pterygium",
+      "n": 131
+    },
+    {
+      "roboflow_split_v2": "train",
+      "label_name": "Pterygium",
+      "n": 106
+    },
+    {
+      "roboflow_split_v2": "valid",
+      "label_name": "No Pterygium",
+      "n": 62
+    },
+    {
+      "roboflow_split_v2": "valid",
+      "label_name": "Pterygium",
+      "n": 2
+    }
+  ],
+  "decodable": 338,
+  "corrupted": 0,
+  "sizes": [
+    {
+      "width": 640,
+      "height": 640,
+      "n": 338
+    }
+  ],
+  "modes": {
+    "RGB": 338
+  },
+  "unique_sha256": 338,
+  "v1_identical_to_v2": true,
+  "hash_pairs_within_review_threshold(<=8)": 33,
+  "near_duplicates(phash<=4 and dhash<=4)": 0,
+  "mirror_phash_pairs(<=8)": 8,
+  "filename_prefix_encodes_label": true
+}

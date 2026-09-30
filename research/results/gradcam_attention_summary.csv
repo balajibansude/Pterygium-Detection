@@ -1,0 +1,9 @@
+model,outcome,n,central_box_cam_mass_mean,central_box_cam_mass_sd
+convnext_tiny,TP,24,0.5978,0.0769
+convnext_tiny,TN,36,0.1933,0.077
+convnext_tiny,FP,3,0.4576,0.0743
+convnext_tiny,FN,4,0.3314,0.1181
+densenet121,TP,27,0.5702,0.0857
+densenet121,TN,31,0.1013,0.0775
+densenet121,FP,8,0.3596,0.1027
+densenet121,FN,1,0.3347,0.0
