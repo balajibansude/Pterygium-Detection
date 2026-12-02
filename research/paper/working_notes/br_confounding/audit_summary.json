@@ -1,0 +1,84 @@
+{
+ "n_images": 338,
+ "n_groups": 283,
+ "n_boot": 2000,
+ "seed": 20261003,
+ "provenance_series_by_label": {
+  "No Pterygium": {
+   "image-Mauro-Gobira": 194,
+   "patient": 6
+  },
+  "Pterygium": {
+   "image-Mauro-Gobira": 133,
+   "patient": 5
+  }
+ },
+ "categorical_by_label": {
+  "width": {
+   "No Pterygium": {
+    "640": 200
+   },
+   "Pterygium": {
+    "640": 138
+   }
+  },
+  "height": {
+   "No Pterygium": {
+    "640": 200
+   },
+   "Pterygium": {
+    "640": 138
+   }
+  },
+  "jpeg_qtable_id": {
+   "No Pterygium": {
+    "d4ba5ebc": 200
+   },
+   "Pterygium": {
+    "d4ba5ebc": 138
+   }
+  },
+  "jpeg_subsampling": {
+   "No Pterygium": {
+    "2": 200
+   },
+   "Pterygium": {
+    "2": 138
+   }
+  },
+  "progressive": {
+   "No Pterygium": {
+    "0": 200
+   },
+   "Pterygium": {
+    "0": 138
+   }
+  },
+  "has_exif": {
+   "No Pterygium": {
+    "0": 200
+   },
+   "Pterygium": {
+    "0": 138
+   }
+  },
+  "has_icc": {
+   "No Pterygium": {
+    "0": 200
+   },
+   "Pterygium": {
+    "0": 138
+   }
+  }
+ },
+ "copy_prefix_by_label": {
+  "No Pterygium": {
+   "false": 200,
+   "true": 0
+  },
+  "Pterygium": {
+   "false": 0,
+   "true": 138
+  }
+ }
+}
