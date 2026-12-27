@@ -31,7 +31,7 @@
         <svg class="drop-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4m0 0-4 4m4-4 4 4M4 16v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
         <p class="drop-main">Drag and drop an image here</p>
         <p class="drop-or">or</p>
-        <button type="button" class="btn btn-secondary" id="choose-btn">Choose image</button>
+        <button type="button" class="btn btn-secondary" id="choose-btn" aria-describedby="formats">Choose image</button>
       </div>
       <div id="drop-preview" hidden>
         <img id="preview-img" alt="Uploaded image preview">
@@ -85,8 +85,7 @@
         </dl>
         <!--
           PRESENTER NOTES (not displayed on the page). Fold agreement: the five fold models each give a score, and the
-          headline score is their mean. The range shown (for example 14%–56%) is the spread between the individual
-          fold models. A wide spread means the models disagree on this image, which is a reason to treat the result
+          headline score is their mean. The range shown is the spread between the individual fold models. A wide spread means the models disagree on this image, which is a reason to treat the result
           with caution. It is not a confidence interval and it has not been validated.
         -->
         <!-- NOTE: the score above is a 0–1 model output (threshold 0.373 from development), not a calibrated probability. -->
@@ -175,6 +174,21 @@
       <p class="note subtle">This is a research demonstration, not an autonomous treatment recommendation. It gives no advice on surgery or medication.</p>
     </section>
 
+    <!-- 6b. Surgical outcome status (status only: no inputs, no predictions, no probabilities) -->
+    <section class="card" id="surg-card" aria-labelledby="surg-title">
+      <h2 id="surg-title">Surgical outcome (research): not available</h2>
+      <p class="status-line"><strong>Surgical success and postoperative recurrence predictions are disabled.</strong></p>
+      <p>Neither endpoint has been approved by clinicians, so this demonstration does not estimate either outcome.
+        Nothing on this page is a prediction or a probability.</p>
+      <table class="report-table" aria-label="Surgical outcome endpoints and approval status">
+        <thead><tr><th>Endpoint</th><th>Status</th></tr></thead>
+        <tbody id="surg-endpoints"><tr><td colspan="2">Loading status…</td></tr></tbody>
+      </table>
+      <h3>Why no prediction is shown</h3>
+      <ul class="compact" id="surg-reasons"><li>Loading status…</li></ul>
+      <p class="note subtle" id="surg-status-error" role="status" hidden>The status could not be loaded from the server. Predictions remain disabled.</p>
+    </section>
+
     <!-- 7. Report -->
     <section class="card" id="report" aria-labelledby="report-title">
       <div class="report-head">
@@ -190,6 +204,7 @@
             <tr><th>Image quality result</th><td id="r-quality"></td></tr>
             <tr><th>AI detection result</th><td id="r-result"></td></tr>
             <tr><th>Model score (Pterygium, 0–1, uncalibrated)</th><td id="r-prob"></td></tr>
+            <tr><th>Surgical outcome prediction (research)</th><td>Not available. Both endpoints are NOT APPROVED, so no surgical success or recurrence prediction is made.</td></tr>
             <tr><th>Model used</th><td id="r-model"></td></tr>
             <tr><th>Preprocessing</th><td id="r-prep"></td></tr>
             <tr><th>Image-based severity</th><td>Image-based severity grading is not validated in the current dataset (no severity labels); not assessed.</td></tr>
@@ -252,6 +267,7 @@
   </div>
 </footer>
 
+<script src="/static/locked_stats.js"></script>
 <script src="/static/app.js"></script>
 </body>
 </html>

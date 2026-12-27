@@ -37,7 +37,7 @@ img { max-width: 100%; display: block; }
 .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; margin-bottom: 18px; }
 
 .dropzone { border: 1.5px dashed #b6c2cc; border-radius: var(--radius); padding: 28px 16px; text-align: center; background: #fafcfd; cursor: pointer; transition: border-color .15s, background .15s; }
-.dropzone:focus-visible, .dropzone.drag { border-color: var(--accent); background: var(--accent-soft); outline: none; }
+.dropzone:has(:focus-visible), .dropzone.drag { border-color: var(--accent); background: var(--accent-soft); outline: none; }
 .drop-icon { width: 34px; height: 34px; color: var(--accent); margin: 0 auto 6px; }
 .drop-main { font-weight: 600; margin: 0; }
 .drop-or { color: var(--ink-3); margin: 4px 0 8px; font-size: .85rem; }

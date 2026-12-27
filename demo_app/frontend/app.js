@@ -89,6 +89,8 @@ function clearFile() {
 }
 
 const dz = $("dropzone");
+// The dropzone is a plain container. Its only controls are the Choose image button (keyboard and mouse) and the
+// Remove button, so there are no nested interactive roles. Clicking empty space in the zone also opens the picker.
 $("choose-btn").addEventListener("click", (e) => { e.stopPropagation(); $("file-input").click(); });
 dz.addEventListener("click", () => { if (!currentFile) $("file-input").click(); });
 $("file-input").addEventListener("change", (e) => setFile(e.target.files[0]));
@@ -184,16 +186,9 @@ function renderQuality(q, listId = "quality-list") {
 /* Missed-positive rate on the locked internal test set, with its 95% CI.
    The CI is the complement of the sensitivity CI from the API (percentile bootstrap, so 1 - bounds is exact). */
 function missedPositiveSentence() {
-  if (!INFO) return "";
-  const t = INFO.research.convnext_tiny_locked_test;
-  const missRate = LOCKED_MISSED / LOCKED_POSITIVES;
-  if (Math.abs((1 - t.sensitivity) - missRate) > 0.0005) return ""; // counts disagree with the API: show nothing
-  const m = t.sensitivity_ci95.match(/[\d.]+/g);
-  if (!m || m.length !== 2) return "";
-  const lo = (1 - Number(m[1])) * 100, hi = (1 - Number(m[0])) * 100;
-  return `In the locked internal test set the model missed ${LOCKED_MISSED} of ${LOCKED_POSITIVES} pterygium images ` +
-    `(${(missRate * 100).toFixed(1)}%; 95% CI ${lo.toFixed(1)}%–${hi.toFixed(1)}%). ` +
-    `The interval is wide because the test set is small.`;
+  // If the counts and the server's sensitivity disagree, LockedStats says so in plain words (it never hides that).
+  const t = INFO ? INFO.research.convnext_tiny_locked_test : null;
+  return LockedStats.missedPositiveText(t, { positives: LOCKED_POSITIVES, missed: LOCKED_MISSED }).text + " ";
 }
 
 function render(d) {
@@ -250,4 +245,60 @@ function render(d) {
 
 $("print-btn").addEventListener("click", () => window.print());
 
+/* ---------- surgical outcome status (status only: no inputs, no predictions, no probabilities) ---------- */
+function listItem(text) {
+  const li = document.createElement("li");
+  li.textContent = text;
+  return li;
+}
+
+function showSurgicalStatusError() {
+  $("surg-status-error").hidden = false;
+  $("surg-endpoints").replaceChildren(listRowMessage("Status unavailable."));
+  $("surg-reasons").replaceChildren(listItem("No status could be loaded. Predictions remain disabled."));
+}
+
+function listRowMessage(text) {
+  const tr = document.createElement("tr");
+  const td = document.createElement("td");
+  td.colSpan = 2;
+  td.textContent = text;
+  tr.append(td);
+  return tr;
+}
+
+function renderSurgicalStatus(s) {
+  // Fail closed: anything other than an explicit "predictions disabled" status is treated as an error.
+  if (!s || s.predictions_enabled !== false || s.status !== "unavailable" || !Array.isArray(s.endpoints)) {
+    showSurgicalStatusError();
+    return;
+  }
+  const rows = s.endpoints.map((ep) => {
+    const tr = document.createElement("tr");
+    const name = document.createElement("td");
+    name.textContent = ep.label;
+    const state = document.createElement("td");
+    const tag = document.createElement("span");
+    tag.className = "tag";
+    tag.textContent = ep.approved ? "Approval recorded; prediction still disabled" : "NOT APPROVED";
+    state.append(tag);
+    tr.append(name, state);
+    return tr;
+  });
+  $("surg-endpoints").replaceChildren(...rows);
+  $("surg-reasons").replaceChildren(...s.reasons.map(listItem));
+  $("surg-status-error").hidden = true;
+}
+
+async function loadSurgicalStatus() {
+  try {
+    const r = await fetch("/api/surgical-status", { cache: "no-store" });
+    if (!r.ok) throw new Error(`status ${r.status}`);
+    renderSurgicalStatus(await r.json());
+  } catch (e) {
+    showSurgicalStatusError();
+  }
+}
+
 loadInfo();
+loadSurgicalStatus();

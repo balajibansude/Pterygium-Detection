@@ -3,6 +3,7 @@
 Standard library only (http.server), so it runs in the research venv with no extra packages.
   GET  /                 frontend (demo_app/frontend/index.html; other files under /static/)
   GET  /api/info         model, protocol and headline research numbers
+  GET  /api/surgical-status  approval state and reasons only; surgical predictions are disabled (no probabilities)
   POST /api/analyze      raw image bytes as the request body (no file name is sent)
 
 Privacy: uploads are processed in memory only. Nothing is written to disk, and request logging is off.
@@ -31,6 +32,7 @@ from PIL import Image, UnidentifiedImageError
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import quality  # noqa: E402
+import surgical_status  # noqa: E402  (status only: no model, no predict(), no patient input)
 from inference import ROOT, FrozenConvNeXt, MODEL_NAME  # noqa: E402
 
 FRONTEND = HERE.parent / "frontend"
@@ -173,6 +175,8 @@ class Handler(BaseHTTPRequestHandler):
         path = self.path.split("?", 1)[0]
         if path == "/api/info":
             return self.send_json(200, INFO)
+        if path == "/api/surgical-status":
+            return self.send_json(200, surgical_status.endpoint_status())
         rel = "index.html" if path == "/" else path.removeprefix("/static/") if path.startswith("/static/") else None
         target = (FRONTEND / rel).resolve() if rel else None
         if target is None or FRONTEND.resolve() not in target.parents or not target.is_file():
