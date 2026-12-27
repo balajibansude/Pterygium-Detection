@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AI-Assisted Pterygium Detection</title>
+<link rel="icon" href="data:,">
 <link rel="stylesheet" href="/static/styles.css">
 </head>
 <body>
@@ -24,7 +25,7 @@
   <!-- 1. Upload -->
   <section class="card" id="upload-card" aria-labelledby="upload-title">
     <h2 id="upload-title">1 · Upload an eye photograph</h2>
-    <div id="dropzone" class="dropzone" tabindex="0" role="button" aria-describedby="formats">
+    <div id="dropzone" class="dropzone">
       <input type="file" id="file-input" accept="image/jpeg,image/png,image/webp,image/bmp" hidden>
       <div id="drop-empty">
         <svg class="drop-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4m0 0-4 4m4-4 4 4M4 16v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -50,6 +51,7 @@
   <!-- 2. Progress -->
   <section class="card" id="progress-card" hidden aria-labelledby="progress-title">
     <h2 id="progress-title">2 · Analysis progress</h2>
+    <div class="busy" id="busy" role="status" aria-live="polite" hidden><span class="spinner" aria-hidden="true"></span><span>Analysing image…</span></div>
     <ol class="steps" id="steps">
       <li data-step="Image quality"><span class="dot"></span><span class="step-name">Image quality</span><span class="step-status">pending</span></li>
       <li data-step="Preprocessing"><span class="dot"></span><span class="step-name">Preprocessing</span><span class="step-status">pending</span></li>
@@ -69,7 +71,7 @@
       <h2 id="result-headline" class="result-headline"></h2>
       <div class="prob-block">
         <div class="prob-row">
-          <span>Model Probability <span class="muted">(of <em>Pterygium</em>)</span></span>
+          <span>Model score <span class="muted">(for <em>Pterygium</em>, 0–1, uncalibrated)</span></span>
           <strong id="prob-value"></strong>
         </div>
         <div class="prob-bar" aria-hidden="true">
@@ -81,10 +83,18 @@
           <div><dt>Decision threshold</dt><dd id="thr-value"></dd></div>
           <div><dt>Agreement of the 5 fold models</dt><dd id="fold-value"></dd></div>
         </dl>
+        <!--
+          PRESENTER NOTES (not displayed on the page). Fold agreement: the five fold models each give a score, and the
+          headline score is their mean. The range shown (for example 14%–56%) is the spread between the individual
+          fold models. A wide spread means the models disagree on this image, which is a reason to treat the result
+          with caution. It is not a confidence interval and it has not been validated.
+        -->
+        <!-- NOTE: the score above is a 0–1 model output (threshold 0.373 from development), not a calibrated probability. -->
+
         <p class="note" id="borderline-note" hidden>
           The probability is close to the decision threshold (within 0.10). Treat this result as uncertain.
         </p>
-        <p class="note subtle">The probability is the model's output score for this dataset. It is not a calibrated clinical risk.</p>
+        <p class="note subtle">The score is the model's output on a 0–1 scale for this dataset. It is not a calibrated probability or a clinical risk.</p>
       </div>
 
       <div class="figures">
@@ -179,7 +189,7 @@
             <tr><th>Analysis timestamp (UTC)</th><td id="r-time"></td></tr>
             <tr><th>Image quality result</th><td id="r-quality"></td></tr>
             <tr><th>AI detection result</th><td id="r-result"></td></tr>
-            <tr><th>Model Probability (Pterygium)</th><td id="r-prob"></td></tr>
+            <tr><th>Model score (Pterygium, 0–1, uncalibrated)</th><td id="r-prob"></td></tr>
             <tr><th>Model used</th><td id="r-model"></td></tr>
             <tr><th>Preprocessing</th><td id="r-prep"></td></tr>
             <tr><th>Image-based severity</th><td>Image-based severity grading is not validated in the current dataset (no severity labels); not assessed.</td></tr>

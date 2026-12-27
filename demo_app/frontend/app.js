@@ -4,6 +4,10 @@ const $ = (id) => document.getElementById(id);
 const fmt3 = (x) => Number(x).toFixed(3);
 const fmt2 = (x) => Number(x).toFixed(2);
 const STEPS = ["Image quality", "Preprocessing", "Deep learning detection", "Explainability", "Report generation"];
+// Locked internal test, ConvNeXt-Tiny: tp 24, fn 4 (28 pterygium images), from research/results/image_final_comparison.csv.
+// The API exposes sensitivity but not the counts; missedPositiveSentence() checks these against the API's sensitivity.
+const LOCKED_POSITIVES = 28;
+const LOCKED_MISSED = 4;
 
 let INFO = null;
 let currentFile = null;
@@ -48,6 +52,13 @@ function setFile(file) {
     $("upload-error").hidden = false;
     return;
   }
+  // same limit the server enforces (20 MB), checked before the upload is sent
+  const maxMb = INFO ? INFO.limits.max_upload_mb : 20;
+  if (file.size > maxMb * 1024 * 1024) {
+    $("upload-error").textContent = `This file is larger than ${maxMb} MB. Please choose a smaller image.`;
+    $("upload-error").hidden = false;
+    return;
+  }
   $("upload-error").hidden = true;
   hideError();
   currentFile = file;
@@ -80,7 +91,6 @@ function clearFile() {
 const dz = $("dropzone");
 $("choose-btn").addEventListener("click", (e) => { e.stopPropagation(); $("file-input").click(); });
 dz.addEventListener("click", () => { if (!currentFile) $("file-input").click(); });
-dz.addEventListener("keydown", (e) => { if ((e.key === "Enter" || e.key === " ") && !currentFile) { e.preventDefault(); $("file-input").click(); } });
 $("file-input").addEventListener("change", (e) => setFile(e.target.files[0]));
 $("remove-btn").addEventListener("click", (e) => { e.stopPropagation(); clearFile(); });
 ["dragenter", "dragover"].forEach((ev) => dz.addEventListener(ev, (e) => { e.preventDefault(); dz.classList.add("drag"); }));
@@ -100,7 +110,18 @@ function hideError() { $("error-msg").hidden = true; $("fail-quality-list").hidd
 /* ---------- analysis ---------- */
 $("analyze-btn").addEventListener("click", analyze);
 
+function setBusy(on) { $("busy").hidden = !on; }
+
 async function analyze() {
+  setBusy(true);
+  try {
+    await runAnalysis();
+  } finally {
+    setBusy(false);
+  }
+}
+
+async function runAnalysis() {
   if (!currentFile) return;
   $("analyze-btn").disabled = true;
   $("results").hidden = true;
@@ -160,6 +181,21 @@ function renderQuality(q, listId = "quality-list") {
   $("quality-details").open = q.status !== "pass";
 }
 
+/* Missed-positive rate on the locked internal test set, with its 95% CI.
+   The CI is the complement of the sensitivity CI from the API (percentile bootstrap, so 1 - bounds is exact). */
+function missedPositiveSentence() {
+  if (!INFO) return "";
+  const t = INFO.research.convnext_tiny_locked_test;
+  const missRate = LOCKED_MISSED / LOCKED_POSITIVES;
+  if (Math.abs((1 - t.sensitivity) - missRate) > 0.0005) return ""; // counts disagree with the API: show nothing
+  const m = t.sensitivity_ci95.match(/[\d.]+/g);
+  if (!m || m.length !== 2) return "";
+  const lo = (1 - Number(m[1])) * 100, hi = (1 - Number(m[0])) * 100;
+  return `In the locked internal test set the model missed ${LOCKED_MISSED} of ${LOCKED_POSITIVES} pterygium images ` +
+    `(${(missRate * 100).toFixed(1)}%; 95% CI ${lo.toFixed(1)}%–${hi.toFixed(1)}%). ` +
+    `The interval is wide because the test set is small.`;
+}
+
 function render(d) {
   const res = d.result, positive = res.predicted_class === "Pterygium";
   const p = res.probability_pterygium, thr = res.threshold;
@@ -168,7 +204,7 @@ function render(d) {
   card.classList.toggle("positive", positive);
   card.classList.toggle("negative", !positive);
   $("result-headline").textContent = res.headline;
-  $("prob-value").textContent = `${(p * 100).toFixed(1)}%`;
+  $("prob-value").textContent = fmt3(p);
   $("prob-fill").style.width = `${(p * 100).toFixed(1)}%`;
   $("prob-threshold").style.left = `${(thr * 100).toFixed(1)}%`;
   $("class-value").textContent = positive ? "Positive (Pterygium)" : "Negative (No Pterygium)";
@@ -187,14 +223,13 @@ function render(d) {
     ? " The image quality check raised warnings, which makes the result less reliable."
     : "";
   $("interp-text").textContent = positive
-    ? `AI Screening Result: the model's score (${(p * 100).toFixed(1)}%) is above its development-derived threshold ` +
-      `(${(thr * 100).toFixed(1)}%), so the image resembles images labelled "Pterygium" in the research dataset. ` +
+    ? `AI Screening Result: the model's score (${fmt3(p)}) is above its development-derived threshold ` +
+      `(${fmt3(thr)}), so the image resembles images labelled "Pterygium" in the research dataset. ` +
       `This is not a diagnosis. Other conjunctival findings, blur, eyelid retraction or unusual framing can produce ` +
       `similar scores.${qualityNote}`
-    : `AI Screening Result: the model's score (${(p * 100).toFixed(1)}%) is below its development-derived threshold ` +
-      `(${(thr * 100).toFixed(1)}%), so the image resembles images labelled "No Pterygium" in the research dataset. ` +
-      `This does not rule out pterygium or any other eye condition. In internal testing the model missed about 1 in 7 ` +
-      `pterygium images.${qualityNote}`;
+    : `AI Screening Result: the model's score (${fmt3(p)}) is below its development-derived threshold ` +
+      `(${fmt3(thr)}), so the image resembles images labelled "No Pterygium" in the research dataset. ` +
+      `This does not rule out pterygium or any other eye condition. ${missedPositiveSentence()}${qualityNote}`;
 
   $("sev-status").textContent = positive
     ? "No severity or grade is estimated for this image."
